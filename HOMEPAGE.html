@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanSetu</title>
+  <meta name="theme-color" content="#0b3c5d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f5f7fb;
+      --primary-color: #e67e22; /* saffron accent */
+      --primary-dark: #b35412;
+      --header-bg: #0b3c5d; /* govt blue */
+      --text-color: #1f2933;
+      --card-bg: #ffffff;
+      --muted-text: #6b7280;
+      --accent-soft: rgba(12, 74, 110, 0.08);
+      --border-color: #d0d7e2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--header-bg);
+      padding: 0.85rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--primary-color);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
+    }
+
+    header h1 {
+      color: #ffffff;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 1.25rem;
+    }
+
+    .lang-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.4);
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.6rem;
+      cursor: pointer;
+    }
+
+    .lang-btn.lang-active {
+      background-color: #facc15;
+      color: #111827;
+      border-color: #facc15;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding-bottom: 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s, border-color 0.25s, transform 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      border-color: #facc15;
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    .hero {
+      padding: 2rem 0 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      margin-bottom: 0.75rem;
+      color: #111827;
+    }
+
+    .hero-title span {
+      color: var(--primary-dark);
+    }
+
+    .hero-text {
+      color: var(--muted-text);
+      max-width: 480px;
+    }
+
+    .hero-meta {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted-text);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .hero-badge {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--muted-text);
+    }
+
+    .hero-highlight {
+      background: radial-gradient(circle at top right, rgba(230, 126, 34, 0.12), #ffffff 55%);
+      border-radius: 1.5rem;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero-highlight h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-color);
+    }
+
+    .hero-highlight p {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
+    .quick-actions {
+      margin: 1.75rem 0 0.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-dark);
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.10);
+    }
+
+    .quick-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .quick-card-text {
+      font-size: 0.85rem;
+      color: var(--muted-text);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      color: var(--muted-text);
+      background-color: #fefce8;
+      gap: 0.25rem;
+    }
+
+    .section {
+      padding: 1.5rem 0 0.5rem;
+    }
+
+    .section h2 {
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-intro {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+      max-width: 640px;
+      margin-bottom: 0.75rem;
+    }
+
+    .dropdown {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .dropdown summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    .dropdown summary::marker,
+    .dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-icon {
+      font-size: 0.8rem;
+      color: var(--muted-text);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 1.1rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary-color);
+      box-shadow: 0 12px 22px rgba(15, 23, 42, 0.10);
+    }
+
+    .card p {
+      margin-top: 0.5rem;
+      color: var(--muted-text);
+      font-size: 0.9rem;
+    }
+
+    .map-link {
+      margin-top: 0.5rem;
+      display: inline-block;
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .live-weather {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .live-weather-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .live-weather-title {
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .live-weather-status {
+      font-size: 0.85rem;
+      color: var(--muted-text);
+    }
+
+    .live-weather button {
+      border: none;
+      border-radius: 8px;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+    }
+
+    .weather-suggestions {
+      margin-top: 0.65rem;
+      background: #f9fafb;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    .crop-row {
+      margin-top: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--muted-text);
+    }
+
+    .crop-row select {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text-color);
+      padding: 0.4rem 0.5rem;
+    }
+
+    .village-loader {
+      display: inline-block;
+      animation: loader-hop 1s infinite ease-in-out;
+      transform-origin: center;
+      margin-right: 0.25rem;
+    }
+
+    @keyframes loader-hop {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-2px) rotate(-6deg); }
+      60% { transform: translateY(1px) rotate(6deg); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      header h1 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+      }
+
+      nav {
+        margin-top: 0.5rem;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+
+      nav a {
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      main {
+        padding-inline: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>KisanSetu</h1>
+      <p>Trusted updates for MGNREGA workers & farmers</p>
+    </div>
+    <nav>
+      <a href="#wages" data-i18n="nav.wages">Wages</a>
+      <a href="#weather" data-i18n="nav.weather">Weather</a>
+      <a href="#farming" data-i18n="nav.farming">Farming Guide</a>
+      <a href="#locations" data-i18n="nav.locations">Work Locations</a>
+      <a href="USER_AUTH.html" id="user-auth-link">User Login</a>
+      <a href="ADMIN_LOGIN.html" data-i18n="nav.admin">Admin</a>
+      <div class="lang-switch" aria-label="Language">
+        <button type="button" class="lang-btn lang-active" onclick="setLanguage('en')">EN</button>
+        <button type="button" class="lang-btn" onclick="setLanguage('hi')">हिंदी</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h2 class="hero-title" data-i18n="hero.title">
+          One simple portal for <span>rural updates</span>.
+        </h2>
+        <p class="hero-text" data-i18n="hero.text">
+          Get clear information about MGNREGA wages, nearby work sites, weather alerts,
+          and practical farming tips – in a fast, mobile-friendly experience.
+        </p>
+        <p class="hero-meta" data-i18n="hero.meta">
+          Designed as a social impact prototype to support workers, gram panchayats and local administration.
+        </p>
+        <div class="hero-badges">
+          <span class="hero-badge" data-i18n="hero.badge1">Live wage circulars</span>
+          <span class="hero-badge" data-i18n="hero.badge2">Weather & alerts</span>
+          <span class="hero-badge" data-i18n="hero.badge3">Farming know-how</span>
+          <span class="hero-badge" data-i18n="hero.badge4">Locations on map</span>
+        </div>
+      </div>
+      <div class="hero-highlight">
+        <h3 data-i18n="hero.sideTitle">Built for Bharat’s villages</h3>
+        <p data-i18n="hero.sideText">
+          KisanSetu is designed to work on low-end phones with slow internet,
+          using a clean, mobile-first layout that works even in low-connectivity areas.
+        </p>
+      </div>
+    </section>
+
+    <section class="quick-actions" aria-label="Quick services">
+      <div class="quick-card" onclick="scrollToSection('wages')">
+        <div class="quick-card-title" data-i18n="quick.wages.title">📊 Check MGNREGA Wages</div>
+        <p class="quick-card-text" data-i18n="quick.wages.text">View the latest notified wage rates and circulars for your area.</p>
+      </div>
+      <div class="quick-card" onclick="scrollToSection('locations')">
+        <div class="quick-card-title" data-i18n="quick.locations.title">📍 Find Work Sites</div>
+        <p class="quick-card-text" data-i18n="quick.locations.text">See upcoming works and open sites with wage and duration details.</p>
+      </div>
+      <div class="quick-card" onclick="scrollToSection('weather')">
+        <div class="quick-card-title" data-i18n="quick.weather.title">🌦 Weather & Warnings</div>
+        <p class="quick-card-text" data-i18n="quick.weather.text">Stay informed about heavy rain, storms and other local alerts.</p>
+      </div>
+      <div class="quick-card" onclick="scrollToSection('farming')">
+        <div class="quick-card-title" data-i18n="quick.farming.title">🌾 Farming Advisory</div>
+        <p class="quick-card-text" data-i18n="quick.farming.text">Access simple, local-language tips on crops, soil and inputs.</p>
+      </div>
+    </section>
+
+    <section class="section" id="wages">
+      <h2 data-i18n="section.wages.title">Upcoming MGNREGA Wages</h2>
+      <p class="section-intro" data-i18n="section.wages.text">
+        Authenticated officials can publish updates from the admin dashboard. Workers and citizens can verify
+        the most recent information here in one place.
+      </p>
+      <details class="dropdown" open>
+        <summary>
+          <span data-i18n="section.wages.summary">View Wage Updates</span>
+          <span class="summary-icon" data-i18n="section.common.tap">Tap to expand</span>
+        </summary>
+        <div class="cards" id="wage-cards"></div>
+      </details>
+    </section>
+
+    <section class="section" id="weather">
+      <h2 data-i18n="section.weather.title">Weather Reports & Warnings</h2>
+      <p class="section-intro" data-i18n="section.weather.text">
+        Timely weather alerts help farmers and workers plan their day, avoid unsafe conditions and protect crops.
+      </p>
+      <div class="live-weather">
+        <div class="live-weather-top">
+          <div class="live-weather-title" data-i18n="liveWeather.title">Live Weather (Your Region)</div>
+          <div id="live-weather-status" class="live-weather-status"><span class="village-loader">🏡</span>Detecting location...</div>
+        </div>
+        <div class="crop-row">
+          <label for="crop-select" data-i18n="liveWeather.cropLabel">Crop</label>
+          <select id="crop-select" onchange="onCropChange()">
+            <option value="wheat">Wheat</option>
+            <option value="rice">Rice</option>
+            <option value="maize">Maize</option>
+          </select>
+          <button type="button" onclick="loadLiveWeather()" data-i18n="liveWeather.retryButton">Refresh by My Location</button>
+        </div>
+        <div id="live-weather-data" class="cards"></div>
+        <div id="weather-suggestions" class="weather-suggestions"></div>
+        <div id="location-alert-box" class="weather-suggestions"></div>
+      </div>
+    </section>
+
+    <section class="section" id="farming">
+      <h2 data-i18n="section.farming.title">Farming Tips & Guides</h2>
+      <p class="section-intro" data-i18n="section.farming.text">
+        Short, practical advisories curated for local conditions – seeds, fertilizers, irrigation and best practices.
+      </p>
+      <details class="dropdown" open>
+        <summary>
+          <span data-i18n="section.farming.summary">View Farming Tips</span>
+          <span class="summary-icon" data-i18n="section.farming.hint">Seasonal, soil & crop care</span>
+        </summary>
+        <div class="cards" id="farming-cards"></div>
+      </details>
+    </section>
+
+    <section class="section" id="locations">
+      <h2 data-i18n="section.locations.title">Upcoming MGNREGA Work Locations</h2>
+      <p class="section-intro" data-i18n="section.locations.text">
+        Transparency in upcoming works – expected wage per day, number of days and a map link for easier navigation.
+      </p>
+      <details class="dropdown" open>
+        <summary>
+          <span data-i18n="section.locations.summary">View Work Sites</span>
+          <span class="summary-icon" data-i18n="section.locations.hint">With map links</span>
+        </summary>
+        <div class="cards" id="location-cards"></div>
+      </details>
+    </section>
+  </main>
+
+    <footer data-i18n="footer.text">
+      &copy; 2025 KisanSetu
+    </footer>
+
+  <script>
+    function loadFromStorage(key, fallback) {
+      return JSON.parse(localStorage.getItem(key)) || fallback;
+    }
+
+    // Smooth scroll for quick actions
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Simple i18n support (English/Hindi)
+    const translations = {
+      en: {
+        'nav.wages': 'Wages',
+        'nav.weather': 'Weather',
+        'nav.farming': 'Farming Guide',
+        'nav.locations': 'Work Locations',
+        'nav.admin': 'Admin',
+        'hero.title': 'One simple portal for rural updates.',
+        'hero.text': 'Get clear information about MGNREGA wages, nearby work sites, weather alerts, and practical farming tips – in a fast, mobile-friendly experience.',
+        'hero.meta': 'Designed as a social impact prototype to support workers, gram panchayats and local administration.',
+        'hero.badge1': 'Live wage circulars',
+        'hero.badge2': 'Weather & alerts',
+        'hero.badge3': 'Farming know-how',
+        'hero.badge4': 'Locations on map',
+        'hero.sideTitle': 'Built for Bharat’s villages',
+        'hero.sideText': 'KisanSetu is designed to work on low-end phones with slow internet, using a clean, mobile-first layout that works even in low-connectivity areas.',
+        'quick.wages.title': '📊 Check MGNREGA Wages',
+        'quick.wages.text': 'View the latest notified wage rates and circulars for your area.',
+        'quick.locations.title': '📍 Find Work Sites',
+        'quick.locations.text': 'See upcoming works and open sites with wage and duration details.',
+        'quick.weather.title': '🌦 Weather & Warnings',
+        'quick.weather.text': 'Stay informed about heavy rain, storms and other local alerts.',
+        'quick.farming.title': '🌾 Farming Advisory',
+        'quick.farming.text': 'Access simple, local-language tips on crops, soil and inputs.',
+        'section.wages.title': 'Upcoming MGNREGA Wages',
+        'section.wages.text': 'Authenticated officials can publish updates from the admin dashboard. Workers and citizens can verify the most recent information here in one place.',
+        'section.wages.summary': 'View Wage Updates',
+        'section.common.tap': 'Tap to expand',
+        'section.weather.title': 'Weather Reports & Warnings',
+        'section.weather.text': 'Timely weather alerts help farmers and workers plan their day, avoid unsafe conditions and protect crops.',
+        'section.weather.summary': 'View Weather Alerts',
+        'section.weather.hint': 'Rain, storms & more',
+        'section.farming.title': 'Farming Tips & Guides',
+        'section.farming.text': 'Short, practical advisories curated for local conditions – seeds, fertilizers, irrigation and best practices.',
+        'section.farming.summary': 'View Farming Tips',
+        'section.farming.hint': 'Seasonal, soil & crop care',
+        'section.locations.title': 'Upcoming MGNREGA Work Locations',
+        'section.locations.text': 'Transparency in upcoming works – expected wage per day, number of days and a map link for easier navigation.',
+        'section.locations.summary': 'View Work Sites',
+        'section.locations.hint': 'With map links',
+        'liveWeather.title': 'Live Weather (Your Region)',
+        'liveWeather.cropLabel': 'Crop',
+        'liveWeather.retryButton': 'Refresh by My Location',
+        'liveWeather.crop.wheat': 'Wheat',
+        'liveWeather.crop.rice': 'Rice',
+        'liveWeather.crop.maize': 'Maize',
+        'footer.text': '© 2025 KisanSetu'
+      },
+      hi: {
+        'nav.wages': 'मज़दूरी दर',
+        'nav.weather': 'मौसम',
+        'nav.farming': 'खेती मार्गदर्शन',
+        'nav.locations': 'कार्य स्थल',
+        'nav.admin': 'प्रशासन',
+        'hero.title': 'ग्रामीण जानकारी के लिए एक सरल पोर्टल।',
+        'hero.text': 'मनरेगा मज़दूरी, आस-पास के कार्य स्थल, मौसम चेतावनी और खेती से जुड़ी उपयोगी जानकारी एक ही स्थान पर देखें।',
+        'hero.meta': 'यह पोर्टल मज़दूरों, ग्राम पंचायतों और स्थानीय प्रशासन की मदद के लिए तैयार एक सामाजिक प्रकल्प है।',
+        'hero.badge1': 'नई मज़दूरी सूचनाएँ',
+        'hero.badge2': 'मौसम व चेतावनी',
+        'hero.badge3': 'खेती से जुड़ी जानकारी',
+        'hero.badge4': 'मानचित्र पर स्थल',
+        'hero.sideTitle': 'भारत के गाँवों के लिए',
+        'hero.sideText': 'किसानसेतु को कम नेटवर्क और साधारण मोबाइल पर भी चलने के लिए बनाया गया है, ताकि ज़्यादा से ज़्यादा लोग इसका लाभ ले सकें।',
+        'quick.wages.title': '📊 मनरेगा मज़दूरी देखें',
+        'quick.wages.text': 'अपने क्षेत्र की नवीनतम मज़दूरी दर और नोटिस यहाँ देखें।',
+        'quick.locations.title': '📍 कार्य स्थल खोजें',
+        'quick.locations.text': 'आने वाले कार्यों की सूची, मज़दूरी और कुल दिनों की जानकारी पाएँ।',
+        'quick.weather.title': '🌦 मौसम एवं चेतावनी',
+        'quick.weather.text': 'भारी बारिश, आँधी और अन्य स्थानीय मौसम चेतावनी समय पर जानें।',
+        'quick.farming.title': '🌾 खेती सलाह',
+        'quick.farming.text': 'बीज, खाद, सिंचाई और अन्य विषयों पर सरल भाषा में सुझाव प्राप्त करें।',
+        'section.wages.title': 'आगामी मनरेगा मज़दूरी दरें',
+        'section.wages.text': 'अधिकृत अधिकारी प्रशासनिक पैनल से नई सूचनाएँ जोड़ सकते हैं। मज़दूर और नागरिक यहाँ नवीनतम जानकारी देख सकते हैं।',
+        'section.wages.summary': 'मज़दूरी अपडेट देखें',
+        'section.common.tap': 'विवरण देखने के लिए दबाएँ',
+        'section.weather.title': 'मौसम रिपोर्ट और चेतावनी',
+        'section.weather.text': 'समय पर मौसम जानकारी से किसान और मज़दूर अपना दिन बेहतर ढंग से योजना बना सकते हैं और जोखिम से बच सकते हैं।',
+        'section.weather.summary': 'मौसम चेतावनियाँ देखें',
+        'section.weather.hint': 'बारिश, आँधी आदि',
+        'section.farming.title': 'खेती से जुड़ी जानकारी व मार्गदर्शन',
+        'section.farming.text': 'स्थानीय परिस्थितियों के अनुसार बीज, खाद, सिंचाई और अन्य विषयों पर संक्षिप्त, व्यवहारिक सलाह।',
+        'section.farming.summary': 'खेती सलाह देखें',
+        'section.farming.hint': 'मौसमी, मिट्टी व फसल देखभाल',
+        'section.locations.title': 'आगामी मनरेगा कार्य स्थल',
+        'section.locations.text': 'आने वाले कार्यों की पारदर्शी जानकारी – प्रति दिन मज़दूरी, कुल दिन और स्थल तक पहुँचने के लिए मानचित्र लिंक।',
+        'section.locations.summary': 'कार्य स्थलों की सूची देखें',
+        'section.locations.hint': 'मानचित्र लिंक सहित',
+        'liveWeather.title': 'लाइव मौसम (आपके क्षेत्र के लिए)',
+        'liveWeather.cropLabel': 'फसल',
+        'liveWeather.retryButton': 'मेरे लोकेशन से फिर से लोड करें',
+        'liveWeather.crop.wheat': 'गेहूं',
+        'liveWeather.crop.rice': 'धान',
+        'liveWeather.crop.maize': 'मक्का',
+        'footer.text': '© 2025 किसानसेतु'
+      }
+    };
+
+    let currentLang = localStorage.getItem('kisanSetuLang') || 'en';
+    let lastWeatherPayload = null;
+    let lastWeatherLocationLabel = '';
+    let selectedCrop = localStorage.getItem('kisanSetuCrop') || 'wheat';
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js').catch(() => {});
+      });
+    }
+
+    function applyTranslations() {
+      const dict = translations[currentLang] || translations.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+      const cropSelect = document.getElementById('crop-select');
+      if (cropSelect) {
+        cropSelect.querySelectorAll('option').forEach(option => {
+          const key = `liveWeather.crop.${option.value}`;
+          if (dict[key]) option.textContent = dict[key];
+        });
+      }
+
+      // Update lang button active state
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const lang = btn.textContent.trim() === 'EN' ? 'en' : 'hi';
+        btn.classList.toggle('lang-active', lang === currentLang);
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('kisanSetuLang', lang);
+      applyTranslations();
+      if (lastWeatherPayload) {
+        renderLiveWeatherCard(lastWeatherPayload, lastWeatherLocationLabel);
+      }
+    }
+
+    function onCropChange() {
+      const cropSelect = document.getElementById('crop-select');
+      if (!cropSelect) return;
+      selectedCrop = cropSelect.value || 'wheat';
+      localStorage.setItem('kisanSetuCrop', selectedCrop);
+      if (lastWeatherPayload) {
+        renderLiveWeatherCard(lastWeatherPayload, lastWeatherLocationLabel);
+      }
+    }
+
+    // Apply language on first load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTranslations();
+    });
+
+    // Fetch data from backend APIs
+    let isAdmin = false;
+    const isUser = Boolean(localStorage.getItem('kisanSetuUserToken'));
+
+    async function resolveAdminAccess() {
+      const token = localStorage.getItem('kisanSetuAdminToken');
+      if (!token) {
+        isAdmin = false;
+        return;
+      }
+      try {
+        const res = await fetch('http://localhost:5000/api/admin/validate', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.ok) {
+          isAdmin = true;
+        } else {
+          isAdmin = false;
+          localStorage.removeItem('kisanSetuAdminToken');
+        }
+      } catch (err) {
+        isAdmin = false;
+      }
+    }
+
+    function loadAllSections() {
+      fetch('http://localhost:5000/api/wages')
+        .then(res => res.json())
+        .then(data => renderCards(data, 'wage-cards'))
+        .catch(err => console.error('Error loading wages:', err));
+
+      fetch('http://localhost:5000/api/farming')
+        .then(res => res.json())
+        .then(data => renderCards(data, 'farming-cards'))
+        .catch(err => console.error('Error loading farming tips:', err));
+
+      fetch('http://localhost:5000/api/locations')
+        .then(res => res.json())
+        .then(data => renderCards(data, 'location-cards'))
+        .catch(err => console.error('Error loading locations:', err));
+    }
+
+    (function initUserNav() {
+      const authLink = document.getElementById('user-auth-link');
+      if (!authLink) return;
+
+      if (isUser) {
+        const userName = localStorage.getItem('kisanSetuUserName') || 'User';
+        authLink.textContent = `Hi, ${userName}`;
+        authLink.href = 'USER_PROFILE.html';
+      } else {
+        authLink.textContent = 'User Login';
+        authLink.href = 'USER_AUTH.html';
+      }
+    })();
+
+    function getLiveLabel(key) {
+      const langDict = translations[currentLang] || translations.en;
+      return langDict[key] || translations.en[key] || key;
+    }
+
+    function setLiveWeatherStatus(text, loading = false) {
+      const status = document.getElementById('live-weather-status');
+      if (!status) return;
+      if (loading) {
+        status.innerHTML = `<span class="village-loader">🏡</span>${text}`;
+      } else {
+        status.textContent = text;
+      }
+    }
+
+    function renderLocationAlert(alertResult) {
+      const box = document.getElementById('location-alert-box');
+      if (!box) return;
+      if (!alertResult || !alertResult.severity) {
+        box.innerHTML = '';
+        return;
+      }
+
+      const sev = alertResult.severity;
+      if (sev === 'critical') {
+        box.innerHTML = `<strong>⚠️ ${currentLang === 'hi' ? 'गंभीर मौसम चेतावनी' : 'Critical Weather Alert'}</strong><br>${currentLang === 'hi' ? 'आपके क्षेत्र में मौसम जोखिम अधिक है। कृपया सावधानी रखें।' : 'High weather risk detected for your location. Please take precautions.'}`;
+      } else if (sev === 'warning') {
+        box.innerHTML = `<strong>⚠️ ${currentLang === 'hi' ? 'मौसम चेतावनी' : 'Weather Warning'}</strong><br>${currentLang === 'hi' ? 'आपके क्षेत्र में मौसम मध्यम जोखिम वाला है। अपडेट देखते रहें।' : 'Moderate weather risk detected for your location. Keep checking updates.'}`;
+      } else {
+        box.innerHTML = `<strong>✅ ${currentLang === 'hi' ? 'कोई गंभीर चेतावनी नहीं' : 'No Severe Alert'}</strong><br>${currentLang === 'hi' ? 'आपके क्षेत्र में अभी गंभीर मौसम चेतावनी नहीं है।' : 'No severe weather alert for your current location right now.'}`;
+      }
+    }
+
+    function getFarmingSuggestions(payload) {
+      const c = payload.current || {};
+      const forecast = payload.forecast || [];
+      const rainSoon = forecast.some(day => Number(day.precipitationMm || 0) >= 5);
+      const highHeat = Number(c.temperatureC || 0) >= 35;
+      const highWind = Number(c.windSpeedKmh || 0) >= 25;
+
+      const en = [];
+      const hi = [];
+
+      if (selectedCrop === 'wheat') {
+        if (rainSoon) {
+          en.push('Wheat: expected rain, avoid irrigation and keep drainage channels open.');
+          hi.push('गेहूं: बारिश की संभावना है, सिंचाई रोकें और पानी निकासी खुली रखें।');
+        } else {
+          en.push('Wheat: low rainfall, provide light irrigation at crown root stage or tillering as needed.');
+          hi.push('गेहूं: कम बारिश में जरूरत अनुसार क्राउन रूट/टिलरिंग अवस्था पर हल्की सिंचाई करें।');
+        }
+        en.push('Wheat: monitor for rust in humid weather and use recommended fungicide only if symptoms appear.');
+        hi.push('गेहूं: नमी वाले मौसम में रस्ट रोग पर निगरानी रखें, लक्षण दिखें तो अनुशंसित दवा दें।');
+      } else if (selectedCrop === 'rice') {
+        if (rainSoon) {
+          en.push('Rice: rainfall expected, reduce pumping and maintain field bunds to avoid overflow.');
+          hi.push('धान: बारिश की संभावना में पानी पंपिंग कम करें और मेड़ों को मजबूत रखें।');
+        } else {
+          en.push('Rice: no major rain expected, maintain shallow standing water based on crop stage.');
+          hi.push('धान: बारिश कम है, फसल अवस्था के अनुसार खेत में उथला पानी बनाए रखें।');
+        }
+        en.push('Rice: after heavy rain, scout for leaf blast/bacterial symptoms and improve airflow.');
+        hi.push('धान: भारी बारिश के बाद ब्लास्ट/बैक्टीरियल लक्षण जांचें और खेत में हवा का प्रवाह रखें।');
+      } else if (selectedCrop === 'maize') {
+        if (rainSoon) {
+          en.push('Maize: rain expected, postpone irrigation and check drainage to prevent waterlogging.');
+          hi.push('मक्का: बारिश की संभावना में सिंचाई टालें और जलभराव रोकने के लिए निकासी जांचें।');
+        } else {
+          en.push('Maize: dry spell expected, schedule irrigation near tasseling/silking for better yield.');
+          hi.push('मक्का: सूखा मौसम हो तो टैसलिंग/सिल्किंग के समय सिंचाई से उत्पादन बेहतर होता है।');
+        }
+        en.push('Maize: windy weather can lodge plants; strengthen support in vulnerable fields.');
+        hi.push('मक्का: तेज हवा से पौधे गिर सकते हैं, कमजोर खेतों में सहारा/बंधन करें।');
+      }
+
+      if (highHeat) {
+        en.push('High temperature alert: use mulching and avoid fertilizer spray in peak afternoon heat.');
+        hi.push('उच्च तापमान चेतावनी: मल्चिंग करें और दोपहर की तेज गर्मी में स्प्रे न करें।');
+      }
+
+      if (highWind) {
+        en.push('Strong winds expected: postpone pesticide spraying and secure young plants.');
+        hi.push('तेज हवा की संभावना: कीटनाशक छिड़काव टालें और नाजुक पौधों को सहारा दें।');
+      }
+
+      if (!highHeat && !highWind) {
+        en.push('Weather is moderate: good window for weeding and soil preparation.');
+        hi.push('मौसम सामान्य है: निराई-गुड़ाई और खेत तैयारी के लिए अच्छा समय है।');
+      }
+
+      return currentLang === 'hi' ? hi : en;
+    }
+
+    function renderLiveWeatherCard(payload, locationLabel) {
+      const container = document.getElementById('live-weather-data');
+      const status = document.getElementById('live-weather-status');
+      const suggestionBox = document.getElementById('weather-suggestions');
+      if (!container || !status) return;
+
+      const c = payload.current;
+      lastWeatherPayload = payload;
+      lastWeatherLocationLabel = locationLabel;
+      localStorage.setItem('kisanSetuLastWeatherPayload', JSON.stringify(payload));
+      localStorage.setItem('kisanSetuLastWeatherLocationLabel', locationLabel);
+      const forecast = Array.isArray(payload.forecast) ? payload.forecast : [];
+      const dayLocale = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+      const cards = [
+        `
+          <div class="card">
+            <h3>${locationLabel}</h3>
+            <p><strong>${c.temperatureC}°C</strong> · ${c.weatherText}</p>
+            <p>${currentLang === 'hi' ? 'नमी' : 'Humidity'}: ${c.humidity}% · ${currentLang === 'hi' ? 'हवा' : 'Wind'}: ${c.windSpeedKmh} km/h</p>
+            <p>${currentLang === 'hi' ? 'अपडेट' : 'Updated'}: ${new Date(c.observedAt).toLocaleString(dayLocale)}</p>
+          </div>
+        `
+      ];
+
+      forecast.forEach(day => {
+        const d = new Date(day.date);
+        cards.push(`
+          <div class="card">
+            <h3>${d.toLocaleDateString(dayLocale, { weekday: 'short', day: 'numeric', month: 'short' })}</h3>
+            <p>${day.weatherText}</p>
+            <p>${currentLang === 'hi' ? 'तापमान' : 'Temp'}: ${day.minTempC}°C - ${day.maxTempC}°C</p>
+            <p>${currentLang === 'hi' ? 'वर्षा' : 'Rain'}: ${day.precipitationMm ?? 0} mm</p>
+          </div>
+        `);
+      });
+
+      const tips = getFarmingSuggestions(payload);
+      container.innerHTML = `
+        ${cards.join('')}
+      `;
+      if (suggestionBox) {
+        suggestionBox.innerHTML = `
+          <strong>${currentLang === 'hi' ? 'खेती सुझाव' : 'Farming suggestions'}:</strong>
+          <br>${tips.join('<br>')}
+        `;
+      }
+      setLiveWeatherStatus(currentLang === 'hi' ? 'लाइव मौसम उपलब्ध है' : 'Live weather loaded');
+    }
+
+    async function fetchWeatherByCoords(lat, lon) {
+      try {
+        setLiveWeatherStatus(currentLang === 'hi' ? 'लाइव मौसम लोड हो रहा है...' : 'Fetching live weather...', true);
+        const res = await fetch(`http://localhost:5000/api/weather/live?lat=${lat}&lon=${lon}`);
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (e) {
+          data = null;
+        }
+        if (!res.ok || !data?.current) {
+          // Browser-side fallback if backend provider fails
+          const direct = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=3`);
+          const dData = await direct.json();
+          if (!direct.ok || !dData?.current) {
+            setLiveWeatherStatus((data && data.error) || 'Unable to load live weather');
+            return;
+          }
+          data = {
+            source: 'open-meteo-direct',
+            location: { latitude: lat, longitude: lon, timezone: dData.timezone || 'auto' },
+            current: {
+              temperatureC: dData.current.temperature_2m,
+              humidity: dData.current.relative_humidity_2m,
+              windSpeedKmh: dData.current.wind_speed_10m,
+              weatherCode: dData.current.weather_code,
+              weatherText: `Code ${dData.current.weather_code}`,
+              observedAt: dData.current.time
+            },
+            forecast: (dData.daily?.time || []).slice(0, 3).map((date, idx) => ({
+              date,
+              weatherCode: dData.daily?.weather_code?.[idx],
+              weatherText: `Code ${dData.daily?.weather_code?.[idx]}`,
+              maxTempC: dData.daily?.temperature_2m_max?.[idx],
+              minTempC: dData.daily?.temperature_2m_min?.[idx],
+              precipitationMm: dData.daily?.precipitation_sum?.[idx]
+            }))
+          };
+        }
+        renderLiveWeatherCard(data, currentLang === 'hi' ? 'आपका वर्तमान स्थान' : 'Your current location');
+        fetch('http://localhost:5000/api/weather/auto-alert-check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lat, lon })
+        })
+          .then(r => r.json())
+          .then(alertData => renderLocationAlert(alertData))
+          .catch(() => renderLocationAlert(null));
+      } catch (err) {
+        setLiveWeatherStatus(currentLang === 'hi' ? 'नेटवर्क त्रुटि: लाइव मौसम नहीं मिला' : 'Network error while loading live weather');
+        const cached = localStorage.getItem('kisanSetuLastWeatherPayload');
+        if (cached) {
+          try {
+            const parsed = JSON.parse(cached);
+            const label = localStorage.getItem('kisanSetuLastWeatherLocationLabel') || (currentLang === 'hi' ? 'सहेजा हुआ मौसम' : 'Cached weather');
+            renderLiveWeatherCard(parsed, label);
+            setLiveWeatherStatus(currentLang === 'hi' ? 'ऑफलाइन: पिछला सहेजा मौसम दिखाया गया' : 'Offline: showing last cached weather');
+            renderLocationAlert(null);
+          } catch (e) {
+            // ignore invalid cache
+          }
+        }
+      }
+    }
+
+    function loadLiveWeather() {
+      if (!navigator.geolocation) {
+        setLiveWeatherStatus(currentLang === 'hi' ? 'लोकेशन उपलब्ध नहीं। नीचे शहर से खोजें।' : 'Location not supported. Use city search below.');
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          fetchWeatherByCoords(position.coords.latitude, position.coords.longitude);
+        },
+        () => {
+          setLiveWeatherStatus(currentLang === 'hi' ? 'लोकेशन अनुमति नहीं मिली। कृपया ब्राउज़र में Location Allow करें।' : 'Location permission denied. Please allow location in browser settings.');
+          renderLocationAlert(null);
+        },
+        { enableHighAccuracy: true, timeout: 9000 }
+      );
+    }
+
+    const cropSelect = document.getElementById('crop-select');
+    if (cropSelect) {
+      cropSelect.value = selectedCrop;
+    }
+    resolveAdminAccess().finally(() => {
+      loadAllSections();
+      loadLiveWeather();
+    });
+
+    function normalizeMapLink(link) {
+      if (!link) return '';
+      const raw = String(link).trim();
+      if (!raw) return '';
+      const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+      try {
+        new URL(normalized);
+        return normalized;
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function renderCards(data, containerId) {
+  console.log("Rendering data for:", containerId, data);
+
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+
+  data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)); // newest first
+
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    let title = "Untitled";
+    let detail = "";
+    let mapLink = "";
+
+    if (containerId === 'wage-cards') {
+      title = item.title;
+      detail = item.detail;
+    } else if (containerId === 'weather-cards') {
+      title = item.title;
+      detail = item.detail;
+    } else if (containerId === 'farming-cards') {
+      title = item.title;
+      detail = item.detail;
+    } else if (containerId === 'location-cards') {
+      title = item.name;
+      detail = `Wage: ₹${item.wagePerDay}/day for ${item.days} days`;
+      mapLink = normalizeMapLink(item.googleMapLink);
+    }
+
+    const date = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : '';
+
+    const showDeleteButton = isAdmin && containerId === 'weather-cards' && item._id;
+
+    card.innerHTML = `
+      <h3>${title} <span style="font-size: 0.8rem; color: #0ff;">🆕 ${date}</span></h3>
+      <p>${detail}</p>
+      ${mapLink ? `<a class="map-link" href="${mapLink}" target="_blank">📍 View on Map</a>` : ''}
+      ${showDeleteButton ? `<button style="margin-top:8px;padding:6px 10px;border:none;border-radius:6px;background:#b91c1c;color:#fff;cursor:pointer;" onclick="deleteItem('${containerId}', '${item._id}')">Delete Alert</button>` : ''}
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+async function deleteItem(containerId, id) {
+  let endpoint = '';
+
+  if (containerId === 'wage-cards') endpoint = 'wages';
+  else if (containerId === 'weather-cards') endpoint = 'weather';
+  else if (containerId === 'farming-cards') endpoint = 'farming';
+  else if (containerId === 'location-cards') endpoint = 'locations';
+
+  if (!endpoint) return;
+
+  const confirmDelete = confirm("Are you sure you want to delete this entry?");
+  if (!confirmDelete) return;
+
+  try {
+    const headers = {};
+    const token = localStorage.getItem('kisanSetuAdminToken');
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+
+    const res = await fetch(`http://localhost:5000/api/${endpoint}/${id}`, {
+      method: 'DELETE',
+      headers
+    });
+
+    if (res.ok) {
+      alert("✅ Deleted successfully!");
+      // Reload that section only
+      if (containerId === 'wage-cards') {
+        fetch('http://localhost:5000/api/wages')
+          .then(res => res.json())
+          .then(data => renderCards(data, 'wage-cards'));
+      } else if (containerId === 'weather-cards') {
+        fetch('http://localhost:5000/api/weather')
+          .then(res => res.json())
+          .then(data => renderCards(data, 'weather-cards'));
+      } else if (containerId === 'farming-cards') {
+        fetch('http://localhost:5000/api/farming')
+          .then(res => res.json())
+          .then(data => renderCards(data, 'farming-cards'));
+      } else if (containerId === 'location-cards') {
+        fetch('http://localhost:5000/api/locations')
+          .then(res => res.json())
+          .then(data => renderCards(data, 'location-cards'));
+      }
+    } else {
+      alert("❌ Failed to delete.");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("❌ Network error");
+  }
+}
+
+  </script>
+</body>
+</html>

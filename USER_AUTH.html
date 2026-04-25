@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Sign In / Sign Up - KisanSetu</title>
+  <style>
+    :root {
+      --bg-color: #f5f7fb;
+      --primary-color: #e67e22;
+      --primary-dark: #b35412;
+      --header-bg: #0b3c5d;
+      --text-color: #1f2933;
+      --card-bg: #ffffff;
+      --border-color: #d0d7e2;
+      --muted-text: #6b7280;
+      --error-bg: #fee2e2;
+      --error-text: #b91c1c;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--header-bg);
+      color: #ffffff;
+      padding: 0.8rem 1.6rem;
+      border-bottom: 3px solid var(--primary-color);
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      padding: 1.5rem;
+    }
+
+    h2 {
+      margin-bottom: 0.4rem;
+      color: var(--header-bg);
+      text-align: center;
+    }
+
+    .muted {
+      color: var(--muted-text);
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 0.6rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #ffffff;
+    }
+
+    label {
+      display: block;
+      margin: 0.6rem 0 0.3rem;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.6rem;
+      background: #f9fafb;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    button[type="submit"] {
+      margin-top: 1rem;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary-color);
+      color: #ffffff;
+      padding: 0.7rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--primary-dark);
+    }
+
+    .message {
+      margin-top: 0.9rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.88rem;
+    }
+
+    .message.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .message.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 0.95rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .village-loader {
+      display: inline-block;
+      animation: loader-hop 1s infinite ease-in-out;
+      transform-origin: center;
+      margin-right: 0.3rem;
+    }
+
+    @keyframes loader-hop {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-2px) rotate(-6deg); }
+      60% { transform: translateY(1px) rotate(6deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>KISANSETU USER ACCESS</strong>
+  </header>
+
+  <div class="main">
+    <div class="card">
+      <h2 id="form-title">User Sign In</h2>
+      <p class="muted">Create account once, then sign in anytime.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="signin-tab" type="button" onclick="switchMode('signin')">Sign In</button>
+        <button class="tab-btn" id="signup-tab" type="button" onclick="switchMode('signup')">Sign Up</button>
+      </div>
+
+      <form id="auth-form" onsubmit="submitAuth(event)">
+        <div id="name-wrap" class="hidden">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" />
+        </div>
+
+        <div id="image-wrap" class="hidden">
+          <label for="face-image">Face Image</label>
+          <input id="face-image" type="file" accept="image/*" />
+        </div>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" required />
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required />
+
+        <button id="submit-btn" type="submit">Sign In</button>
+      </form>
+
+      <div id="message" class="message"></div>
+      <a class="back-link" href="HOMEPAGE.html">← Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    let mode = 'signin';
+
+    function setMessage(text, type) {
+      const box = document.getElementById('message');
+      box.textContent = text;
+      box.className = `message ${type}`;
+      box.style.display = 'block';
+    }
+
+    function clearMessage() {
+      const box = document.getElementById('message');
+      box.textContent = '';
+      box.className = 'message';
+      box.style.display = 'none';
+    }
+
+    function switchMode(nextMode) {
+      mode = nextMode;
+      clearMessage();
+
+      const nameWrap = document.getElementById('name-wrap');
+      const nameInput = document.getElementById('name');
+      const title = document.getElementById('form-title');
+      const submitBtn = document.getElementById('submit-btn');
+      const signinTab = document.getElementById('signin-tab');
+      const signupTab = document.getElementById('signup-tab');
+      const imageWrap = document.getElementById('image-wrap');
+      const faceImageInput = document.getElementById('face-image');
+
+      if (mode === 'signup') {
+        nameWrap.classList.remove('hidden');
+        imageWrap.classList.remove('hidden');
+        nameInput.required = true;
+        faceImageInput.required = true;
+        title.textContent = 'User Sign Up';
+        submitBtn.textContent = 'Create Account';
+        signinTab.classList.remove('active');
+        signupTab.classList.add('active');
+      } else {
+        nameWrap.classList.add('hidden');
+        imageWrap.classList.add('hidden');
+        nameInput.required = false;
+        faceImageInput.required = false;
+        title.textContent = 'User Sign In';
+        submitBtn.textContent = 'Sign In';
+        signupTab.classList.remove('active');
+        signinTab.classList.add('active');
+      }
+    }
+
+    async function submitAuth(event) {
+      event.preventDefault();
+      clearMessage();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const faceImage = document.getElementById('face-image').files[0];
+      const submitBtn = document.getElementById('submit-btn');
+      const endpoint = mode === 'signup' ? 'signup' : 'signin';
+      const body = mode === 'signup' ? { name, email, password } : { email, password };
+
+      submitBtn.disabled = true;
+      const oldText = submitBtn.textContent;
+      submitBtn.innerHTML = mode === 'signup'
+        ? '<span class="village-loader">🚜</span>Creating...'
+        : '<span class="village-loader">🚜</span>Signing in...';
+
+      try {
+        const res = await fetch(`http://localhost:5000/api/users/${endpoint}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          setMessage(data.error || 'Request failed', 'error');
+          return;
+        }
+
+        if (mode === 'signup') {
+          if (!faceImage) {
+            setMessage('Please upload your face image for attendance.', 'error');
+            return;
+          }
+
+          const faceForm = new FormData();
+          faceForm.append('name', name);
+          faceForm.append('email', email);
+          faceForm.append('image', faceImage);
+
+          const faceRes = await fetch('http://localhost:5000/api/face/register', {
+            method: 'POST',
+            body: faceForm
+          });
+          const faceData = await faceRes.json();
+          if (!faceRes.ok) {
+            setMessage(`Account created, but face upload failed: ${faceData.error || 'Try again'}`, 'error');
+            return;
+          }
+
+          setMessage('Account created successfully. Please sign in.', 'success');
+          document.getElementById('password').value = '';
+          document.getElementById('face-image').value = '';
+          switchMode('signin');
+          return;
+        }
+
+        localStorage.setItem('kisanSetuUserToken', data.token || '');
+        localStorage.setItem('kisanSetuUserEmail', data.user?.email || email);
+        localStorage.setItem('kisanSetuUserName', data.user?.name || '');
+        window.location.href = 'HOMEPAGE.html';
+      } catch (err) {
+        setMessage('Network error. Please try again.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldText;
+      }
+    }
+  </script>
+</body>
+</html>

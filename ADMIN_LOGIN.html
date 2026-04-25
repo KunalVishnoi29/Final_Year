@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Rural Info Portal</title>
+  <style>
+    :root {
+      --bg-color: #f5f7fb;
+      --primary-color: #e67e22; /* saffron accent */
+      --primary-dark: #b35412;
+      --header-bg: #0b3c5d; /* govt blue */
+      --text-color: #1f2933;
+      --card-bg: #ffffff;
+      --border-color: #d0d7e2;
+      --muted-text: #6b7280;
+      --error-bg: #fee2e2;
+      --error-text: #b91c1c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--header-bg);
+      color: #e5e7eb;
+      padding: 0.6rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--primary-color);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
+      font-size: 0.9rem;
+    }
+
+    header strong {
+      letter-spacing: 0.05em;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .login-container {
+      background-color: var(--card-bg);
+      padding: 2rem 2.25rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid var(--border-color);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 0.4rem;
+      color: var(--header-bg);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted-text);
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      display: block;
+      margin: 0.5rem 0 0.3rem;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: #f9fafb;
+      color: var(--text-color);
+    }
+
+    button {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 1rem;
+      background-color: var(--primary-color);
+      border: none;
+      border-radius: 8px;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-size: 0.9rem;
+    }
+
+    button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1rem;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    .error-msg {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      background-color: var(--error-bg);
+      border-radius: 8px;
+      padding: 0.45rem 0.6rem;
+      color: var(--error-text);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>KISANSETU ADMIN</strong>
+    <span>Restricted access · अधिकृत उपयोगकर्ता</span>
+  </header>
+
+  <div class="main-wrapper">
+    <div class="login-container">
+      <h2>Admin Login</h2>
+      <div class="subtitle">Use credentials issued by your district / project supervisor.</div>
+      <form onsubmit="handleLogin(event)">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" id="login-btn">Login</button>
+        <div id="error" class="error-msg"></div>
+      </form>
+      <a href="../HOMEPAGE.html" class="back-link">← Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    async function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const btn = document.getElementById('login-btn');
+      const errorBox = document.getElementById('error');
+
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Checking...';
+
+      try {
+        const res = await fetch('http://localhost:5000/api/admin/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          // Save token for admin dashboard
+          if (data.token) {
+            localStorage.setItem('kisanSetuAdminToken', data.token);
+          }
+          window.location.href = 'AD_DASH.html';
+        } else {
+          errorBox.textContent = data.error || 'Invalid credentials';
+          errorBox.style.display = 'block';
+        }
+      } catch (err) {
+        console.error(err);
+        errorBox.textContent = 'Network error, please try again.';
+        errorBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Login';
+      }
+    }
+  </script>
+</body>
+</html>

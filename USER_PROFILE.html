@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - KisanSetu</title>
+  <style>
+    :root {
+      --bg-color: #f5f7fb;
+      --primary-color: #e67e22;
+      --primary-dark: #b35412;
+      --header-bg: #0b3c5d;
+      --text-color: #1f2933;
+      --card-bg: #ffffff;
+      --border-color: #d0d7e2;
+      --muted-text: #6b7280;
+      --error-bg: #fee2e2;
+      --error-text: #b91c1c;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+    }
+    * { box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { margin: 0; background: var(--bg-color); color: var(--text-color); }
+    header {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 0.9rem 1.4rem;
+      border-bottom: 3px solid var(--primary-color);
+    }
+    main {
+      max-width: 560px;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.2rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+    .muted { color: var(--muted-text); font-size: 0.9rem; }
+    label { display: block; margin-top: 0.9rem; margin-bottom: 0.3rem; }
+    input {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.65rem;
+      background: #f9fafb;
+    }
+    button {
+      margin-top: 1rem;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem;
+      background: var(--primary-color);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-dark); }
+    .message {
+      margin-top: 0.9rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.9rem;
+    }
+    .message.error { display: block; background: var(--error-bg); color: var(--error-text); }
+    .message.success { display: block; background: var(--success-bg); color: var(--success-text); }
+    .links {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+    .links a { color: var(--primary-dark); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>KISANSETU USER PROFILE</strong>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Update Face Image</h2>
+      <p class="muted">Upload a clear front-face photo. This will be used during attendance recognition.</p>
+
+      <p id="user-info" class="muted"></p>
+
+      <form onsubmit="updateFace(event)">
+        <label for="name">Name (optional)</label>
+        <input id="name" type="text" placeholder="Your name">
+
+        <label for="image">Face Image</label>
+        <input id="image" type="file" accept="image/*" required>
+
+        <button id="save-btn" type="submit">Upload / Update Face</button>
+      </form>
+
+      <div id="message" class="message"></div>
+      <div class="links">
+        <a href="HOMEPAGE.html">Back to Home</a>
+        <a href="USER_AUTH.html" onclick="logoutUser()">Logout</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function showMessage(text, type) {
+      const box = document.getElementById('message');
+      box.textContent = text;
+      box.className = `message ${type}`;
+      box.style.display = 'block';
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('kisanSetuUserToken');
+      localStorage.removeItem('kisanSetuUserEmail');
+      localStorage.removeItem('kisanSetuUserName');
+    }
+
+    function initProfile() {
+      const token = localStorage.getItem('kisanSetuUserToken');
+      const email = localStorage.getItem('kisanSetuUserEmail');
+      const name = localStorage.getItem('kisanSetuUserName');
+
+      if (!token) {
+        window.location.href = 'USER_AUTH.html';
+        return;
+      }
+
+      if (name) document.getElementById('name').value = name;
+      document.getElementById('user-info').textContent = email ? `Signed in as: ${email}` : '';
+    }
+
+    async function updateFace(event) {
+      event.preventDefault();
+      const token = localStorage.getItem('kisanSetuUserToken');
+      const image = document.getElementById('image').files[0];
+      const name = document.getElementById('name').value.trim();
+      const btn = document.getElementById('save-btn');
+
+      if (!token) {
+        showMessage('Please sign in again.', 'error');
+        return;
+      }
+      if (!image) {
+        showMessage('Please select an image file.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      const oldText = btn.textContent;
+      btn.textContent = 'Uploading...';
+
+      try {
+        const form = new FormData();
+        form.append('image', image);
+        if (name) form.append('name', name);
+
+        const res = await fetch('http://localhost:5000/api/face/user-face', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+          body: form
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showMessage(data.error || 'Face update failed', 'error');
+          return;
+        }
+
+        if (name) localStorage.setItem('kisanSetuUserName', name);
+        document.getElementById('image').value = '';
+        showMessage(data.message || 'Face image updated successfully', 'success');
+      } catch (err) {
+        showMessage('Network error. Please try again.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    initProfile();
+  </script>
+</body>
+</html>
